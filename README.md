@@ -1,6 +1,6 @@
-# mqtt-pilot catalog
+# Cvirk catalog
 
-Definitions for the mqtt-pilot Android and Android TV app. Data only: this repository holds no app code.
+Definitions for Cvirk, an Android and Android TV app (cvirk.com). Data only: this repository holds the formats and the definitions, never the app code.
 
 | Folder | Content |
 |---|---|
@@ -20,7 +20,7 @@ Status: **draft**. The format (`schema: 1`) is a proposal and can still change. 
 - `observed`: the evidence behind the profile (device, Android version, app version, date).
 - `tests`: recorded input and the expected signals.
 
-Values use the rule syntax of mqtt-pilot: `${path | filter}`.
+Values use the rule syntax of Cvirk: `${path | filter}`.
 
 ## Rules for contributions
 
