@@ -1,0 +1,16 @@
+schema: 1
+app: { package: com.netflix.ninja, name: Netflix, kind: video }
+summary: Reports "playing" without a title on the start screen and on previews. Screenshots are blocked.
+sources:
+  playback:
+    quirks:
+      - ignore_when: ${state == 3 and metadata == null}
+        doc: The start screen and previews report "playing" with no content.
+limits:
+  - Playback of a title was not measured yet (no account on the test device).
+observed:
+  - { date: 2026-12-02, device: Philips TPM191E, android: 12, version: 13.2.4,
+      note: "not logged in: active session, state 3, position advancing, metadata null on the start screen." }
+tests:
+  - given: { state: 3, metadata: null }
+    expect: { media.state: idle }

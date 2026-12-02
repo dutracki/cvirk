@@ -1,0 +1,32 @@
+# Description that applies to every app without its own folder.
+schema: 1
+app: { package: "*", name: Default, kind: other }
+summary: Standard Android media session, with the audio player as a fallback.
+sources:
+  playback:
+    type: media_session
+    needs: notification_access
+    doc: What the app reports about its player (state, title, artist).
+    signals:
+      media.state: ${state | map(3=playing, 2=paused, 6=buffering, *=idle)}
+      media.title: ${metadata.title}
+      media.artist: ${metadata.artist}
+    quirks:
+      - ignore_when: ${state == 0 and metadata == null}
+        doc: An idle session without content is not playback.
+  playing:
+    type: audio_playback
+    needs: usage_access
+    enabled: when_no_session
+    doc: Fallback for apps without a media session. Gives the playing state, never the title.
+    signals:
+      media.state: ${audio.state | map(started=playing, paused=paused, *=idle)}
+    quirks:
+      - min_duration: 20s
+        doc: Short sounds and trailers are not playback.
+statuses:
+  media.state:
+    playing: Content is playing.
+    paused: Content is paused.
+    buffering: The player is loading.
+    idle: Nothing is playing.

@@ -1,12 +1,14 @@
 schema: 1
 app: { package: pl.tvn.player.tv, name: Player, kind: video }
+summary: Publishes no media session. Only the playing state is known, through the audio player. The title is not available.
 sources:
   playback:
-    type: media_session
-    enabled: false              # the app publishes no media session
+    enabled: false
+    doc: The app publishes no media session.
   playing:
-    type: audio_playback
     enabled: true
+limits:
+  - No title, no episode, no position.
 observed:
   - { date: 2026-12-02, device: Philips TPM191E, android: 12, version: 3.18.0,
       note: "episode playing: no media session at all; the audio player of the app goes started and paused correctly." }

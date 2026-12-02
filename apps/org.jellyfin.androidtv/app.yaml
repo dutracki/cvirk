@@ -1,0 +1,8 @@
+schema: 1
+app: { package: org.jellyfin.androidtv, name: Jellyfin, kind: video }
+summary: Keeps an active session without content while idle. The default quirk covers it.
+limits:
+  - Playback was not measured yet.
+observed:
+  - { date: 2026-12-02, device: Philips TPM191E, android: 12, version: 0.20.1,
+      note: "idle: active=true, state 0, metadata null." }

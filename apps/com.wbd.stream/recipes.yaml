@@ -1,0 +1,9 @@
+schema: 1
+recipes:
+  - id: now-playing-series
+    title: Publish series and episode
+    extends: _default/now-playing
+    publish:
+      payload:
+        series: ${media.series | default(null)}
+        episode: ${media.episode | default(null)}

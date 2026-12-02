@@ -1,0 +1,7 @@
+schema: 1
+recipes:
+  - id: now-playing
+    title: Publish the playing state (no title)
+    extends: _default/now-playing
+    needs: [playing]
+    doc: The app gives no title. The message carries the app name and the state only.
