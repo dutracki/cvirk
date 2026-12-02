@@ -1,6 +1,6 @@
 schema: 1
 app: { package: com.google.android.youtube.tv, name: YouTube, kind: video }
-summary: Behaves as the default description says. Title in metadata.title, channel in metadata.artist.
+summary: Behaves as the default description says. Title and channel appear in the description line; the exact metadata keys are unverified.
 observed:
   - { date: 2026-12-02, device: Philips TPM191E, android: 12, version: 8.02.302,
       note: "playback: state 3 and 2, title and channel in metadata; session removed after exit." }

@@ -4,6 +4,7 @@ summary: Reports series, episode and play or pause correctly. The home-screen tr
 sources:
   playback:
     signals:
+      # UNVERIFIED keys: only the one-line description '<episode>, <series>' was read. A probe app must dump the real metadata keys.
       media.series: ${metadata.subtitle}
       media.episode: ${metadata.title}
   playing:

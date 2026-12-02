@@ -7,6 +7,7 @@ sources:
     type: media_session
     needs: notification_access
     doc: What the app reports about its player (state, title, artist).
+    # The metadata key names follow the Android MediaMetadata standard; not yet confirmed against a device dump.
     signals:
       media.state: ${state | map(3=playing, 2=paused, 6=buffering, *=idle)}
       media.title: ${metadata.title}
