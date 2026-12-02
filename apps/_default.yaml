@@ -1,0 +1,19 @@
+# Generic profile for every app without its own file.
+schema: 1
+app: { package: "*", name: Default, kind: other }
+sources:
+  playback:
+    type: media_session
+    signals:
+      media.state: ${state | map(3=playing, 2=paused, 6=buffering, *=idle)}
+      media.title: ${metadata.title}
+      media.artist: ${metadata.artist}
+    quirks:
+      - ignore_when: ${state == 0 and metadata == null}   # idle session without content
+  playing:
+    type: audio_playback        # fallback when the app has no media session
+    enabled: when_no_session
+    signals:
+      media.state: ${audio.state | map(started=playing, paused=paused, *=idle)}
+    quirks:
+      - min_duration: 20s

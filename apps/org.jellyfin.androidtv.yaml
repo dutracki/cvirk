@@ -1,0 +1,5 @@
+schema: 1
+app: { package: org.jellyfin.androidtv, name: Jellyfin, kind: video }
+observed:
+  - { date: 2026-12-02, device: Philips TPM191E, android: 12, version: 0.20.1,
+      note: "idle: active=true, state 0, metadata null. Covered by the default quirk. Playback not tested." }

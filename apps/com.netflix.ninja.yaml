@@ -1,0 +1,13 @@
+schema: 1
+app: { package: com.netflix.ninja, name: Netflix, kind: video }
+sources:
+  playback:
+    type: media_session
+    quirks:
+      - ignore_when: ${state == 3 and metadata == null}   # start screen and previews report "playing"
+observed:
+  - { date: 2026-12-02, device: Philips TPM191E, android: 12, version: 13.2.4,
+      note: "not logged in: active session, state 3, position advancing, metadata null on the start screen. Playback of a title not tested." }
+tests:
+  - given: { state: 3, metadata: null }
+    expect: { media.state: idle }

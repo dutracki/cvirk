@@ -1,0 +1,15 @@
+schema: 1
+app: { package: pl.tvn.player.tv, name: Player, kind: video }
+sources:
+  playback:
+    type: media_session
+    enabled: false              # the app publishes no media session
+  playing:
+    type: audio_playback
+    enabled: true
+observed:
+  - { date: 2026-12-02, device: Philips TPM191E, android: 12, version: 3.18.0,
+      note: "episode playing: no media session at all; the audio player of the app goes started and paused correctly." }
+tests:
+  - given: { audio.state: started, app.foreground: pl.tvn.player.tv, for: 30s }
+    expect: { media.state: playing }
