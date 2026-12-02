@@ -27,3 +27,7 @@ Values use the rule syntax of mqtt-pilot: `${path | filter}`.
 - Profiles are data. No scripts, no commands, no network addresses.
 - Every quirk needs an `observed` entry: what was measured, on which device and app version.
 - A profile must not contain personal data (account names, profile names, titles from a private library).
+
+## Licence
+
+CC0 1.0 Universal (public domain dedication), see `LICENSE`. Everyone may use the definitions for any purpose without conditions.
