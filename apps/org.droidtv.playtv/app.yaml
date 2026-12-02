@@ -1,0 +1,19 @@
+schema: 1
+app: { package: org.droidtv.playtv, name: Live TV (Philips), kind: live-tv }
+summary: Live TV of Philips sets. Gives the channel name. The playback state is always "stopped", so the session flag decides.
+sources:
+  playback:
+    signals:
+      media.state: ${session.active | map(true=playing, false=idle)}
+      media.channel: ${metadata.description}
+  playing:
+    enabled: false
+    doc: Tuner audio is not visible as an audio player.
+observed:
+  - { date: 2026-12-02, device: Philips TPM191E, android: 12, version: "12",
+      note: "watching: active=true, state 1, description = channel name, changes with the channel. Launcher in front: active=false, last channel name stays." }
+tests:
+  - given: { session.active: true, state: 1, metadata: { description: "Example Channel HD" } }
+    expect: { media.state: playing, media.channel: "Example Channel HD" }
+  - given: { session.active: false, state: 1, metadata: { description: "Example Channel HD" } }
+    expect: { media.state: idle }

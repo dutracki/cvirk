@@ -1,0 +1,30 @@
+# Recipes that work for every app. A recipe is a ready rule; the user switches it on and may change its options.
+schema: 1
+recipes:
+  - id: now-playing
+    title: Publish what is playing
+    doc: Publishes one retained message when the state or the title changes.
+    needs: [playback]
+    options:
+      topic: { default: "cvirk/${device.id}/media", doc: MQTT topic }
+    when: { changed: [media.state, media.title] }
+    publish:
+      topic: ${options.topic}
+      retain: true
+      payload:
+        app: ${app.name}
+        state: ${media.state}
+        title: ${media.title | default(null)}
+        artist: ${media.artist | default(null)}
+  - id: watching-flag
+    title: Publish "watching" as on or off
+    doc: A simple binary signal for automations (lights, do-not-disturb).
+    needs: [playback]
+    options:
+      topic: { default: "cvirk/${device.id}/watching" }
+      hold: { default: 30s, doc: Keep "on" this long after a pause }
+    when: { changed: [media.state] }
+    publish:
+      topic: ${options.topic}
+      retain: true
+      payload: ${media.state == "playing" | hold(options.hold) | map(true=on, false=off)}

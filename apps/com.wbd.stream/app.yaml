@@ -1,0 +1,18 @@
+schema: 1
+app: { package: com.wbd.stream, name: HBO Max, kind: video }
+summary: Reports series, episode and play or pause correctly. The home-screen trailer plays audio without a session.
+sources:
+  playback:
+    signals:
+      # UNVERIFIED keys: only the one-line description '<episode>, <series>' was read. A probe app must dump the real metadata keys.
+      media.series: ${metadata.subtitle}
+      media.episode: ${metadata.title}
+  playing:
+    enabled: false
+    doc: Switched off because the home-screen trailer would count as playback.
+observed:
+  - { date: 2026-12-02, device: Philips TPM191E, android: 12, version: 22.1.0.82,
+      note: "playback: active session, state 3 and 2, description '<episode>, <series>'. Home screen: no session, trailer audio started." }
+tests:
+  - given: { state: 3, metadata: { title: "Odcinek 1", subtitle: "Example Series" } }
+    expect: { media.state: playing, media.series: "Example Series", media.episode: "Odcinek 1" }

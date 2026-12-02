@@ -1,0 +1,13 @@
+schema: 1
+recipes:
+  - id: channel
+    title: Publish the current TV channel
+    needs: [playback]
+    options:
+      topic: { default: "cvirk/${device.id}/tv/channel" }
+    when: { changed: [media.channel, media.state] }
+    if: ${media.state == "playing"}
+    publish:
+      topic: ${options.topic}
+      retain: true
+      payload: ${media.channel}
