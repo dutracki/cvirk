@@ -9,7 +9,15 @@ Definitions for Cvirk, an Android and Android TV app (cvirk.com). Data only: thi
 | `apps/_default/` | Description and recipes that apply to every app without its own folder. |
 | `actions/` | Definitions of actions (remote commands). Empty for now. |
 
-Status: **draft**. The format (`schema: 1`) is a proposal and can still change. The repository is private until the format is fixed.
+## Status
+
+**Draft.** The app is in development, and no release exists. No app reads these files yet.
+The format (`schema: 1`) is a proposal and can change without notice. Do not build on it yet.
+
+What is measured and what is not:
+- An `observed` entry states what somebody measured: the date, the device, the Android version and the app version.
+- The recipes are drafts. No recipe has run in the app.
+- The metadata key names follow the Android standard. No device dump confirms them yet.
 
 ## Two files per app
 
@@ -32,12 +40,18 @@ Status: **draft**. The format (`schema: 1`) is a proposal and can still change. 
 
 An app folder states only what differs from `apps/_default/`. Values use the rule syntax of Cvirk: `${path | filter}`.
 
-## Rules for contributions
+## Contributions
 
-- Descriptions and recipes are data. No scripts, no commands, no network addresses.
+Open an issue first while the format is a draft. Say which app and which device you mean.
+
+Rules:
+
+- Descriptions and recipes are data. No scripts, no command lines, no network addresses.
 - Every quirk needs an `observed` entry: what was measured, on which device and app version.
-- A file must not contain personal data (account names, profile names, titles from a private library).
+- A file must not contain personal data (account names, profile names, titles from a private library, broker addresses).
+- You release your contribution under CC0 1.0.
 
 ## Licence
 
 CC0 1.0 Universal (public domain dedication), see `LICENSE`. Everyone may use the definitions for any purpose without conditions.
+App names and package names belong to their owners. They only identify the app that a file describes.
